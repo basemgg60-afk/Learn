@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #000000;
+  --bg-secondary: #0A0A0A;
+  --bg-card: #121212;
+  --bg-elevated: #1A1A1A;
+  --text-primary: #F5F5F5;
+  --text-secondary: #A3A3A3;
+  --lemon: #D4FF00;
+  --lemon-dim: #A8CC00;
+  --lemon-glow: rgba(212, 255, 0, 0.15);
+  --success: #D4FF00;
+  --error: #FF4D4D;
+  --locked: #2A2A2A;
+  --border: #262626;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+  min-height: 100vh;
+  direction: rtl;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Cairo", sans-serif;
+}
+
+code, pre, .font-mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--lemon-dim);
+}
+
+.lemon-glow {
+  box-shadow: 0 0 40px var(--lemon-glow), 0 0 80px rgba(212, 255, 0, 0.06);
+}
+
+.lemon-border {
+  border: 1px solid var(--lemon);
+}
+
+.btn {
+  @apply px-6 py-3 rounded-btn font-cairo font-semibold transition-all duration-hover inline-flex items-center justify-center gap-2;
+}
+
+.btn-primary {
+  @apply bg-lemon text-black hover:bg-lemon-dim;
+  box-shadow: 0 0 20px rgba(212, 255, 0, 0.2);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 28px rgba(212, 255, 0, 0.35);
+}
+
+.btn-outline {
+  @apply border border-lemon text-lemon hover:bg-lemon hover:text-black;
+}
+
+.btn-ghost {
+  @apply text-text-secondary hover:text-lemon;
+}
+
+.card {
+  @apply bg-bg-card border border-border rounded-card p-6;
+}
+
+.input {
+  @apply w-full bg-bg-elevated border border-border rounded-field px-4 py-3 text-text-primary
+         placeholder:text-text-secondary focus:outline-none focus:border-lemon transition-colors duration-hover;
+}
+
+@keyframes blink {
+  0%, 90%, 100% { opacity: 1; }
+  95% { opacity: 0.25; }
+}
+
+.kodo-eye {
+  animation: blink 4s infinite;
+}
+
+/* Level tiles */
+.level-tile {
+  @apply relative aspect-square rounded-card border flex flex-col items-center justify-center transition-all duration-hover text-sm;
+}
+.level-tile-done {
+  @apply border-lemon/50 bg-lemon/10 text-lemon;
+}
+.level-tile-current {
+  @apply border-lemon bg-lemon text-black font-bold shadow-[0_0_16px_rgba(212,255,0,0.35)];
+}
+.level-tile-locked {
+  @apply border-border bg-bg-elevated text-text-secondary/40 cursor-not-allowed;
+}
+.level-tile-open {
+  @apply border-border bg-bg-card text-text-primary hover:border-lemon/40;
+}
