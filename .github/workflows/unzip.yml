@@ -1,0 +1,34 @@
+name: Auto Unzip Files
+
+on:
+  push:
+    paths:
+      - '**.zip' # يعمل تلقائياً عند رفع أي ملف zip
+  workflow_dispatch: # يتيح لك تشغيله يدوياً من تبويب Actions
+
+permissions:
+  contents: write # صلاحية تعديل ورفع الملفات المفكوكة للمستودع
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract all ZIP files
+        run: |
+          find . -name "*.zip" -not -path '*/.*' | while read zipfile; do
+            echo "Extracting $zipfile..."
+            dir=$(dirname "$zipfile")
+            unzip -o "$zipfile" -d "$dir"
+            # احذف علامة # من السطر التالي إذا كنت تريد مسح ملف الـ zip بعد فكه:
+            # rm "$zipfile"
+          done
+
+      - name: Commit and Push extracted files
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add .
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Extract zip files" && git push)
